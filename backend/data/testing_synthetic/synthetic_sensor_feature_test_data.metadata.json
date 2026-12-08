@@ -1,0 +1,14 @@
+{
+  "data_origin": "synthetic_test_only",
+  "random_seed": 20261207,
+  "record_count": 3600,
+  "class_counts": {
+    "NORMAL": 2000,
+    "DISTURBANCE": 1000,
+    "SENSOR_FAULT": 400,
+    "HIGH_RISK_SIMULATED": 200
+  },
+  "intended_use": "Local feature, model-loading, quality-gate, and API integration tests only.",
+  "prohibited_use": "Do not merge with real data, report model accuracy as real-world performance, or use for operational warning decisions.",
+  "generation_script": "backend/scripts/generate_synthetic_testing_dataset.py"
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TsunamiGuard ocean monitoring dashboard" />
+    <title>TsunamiGuard | Ocean Monitoring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="TsunamiGuard home">
+        <span class="brand-mark">≋</span>
+        <span><strong>TsunamiGuard</strong><small>Monitor. Analyze. Alert.</small></span>
+      </a>
+      <button class="menu-button" aria-label="Toggle navigation">☰</button>
+      <nav aria-label="Primary navigation">
+        <a class="active" href="#home">Home</a><a href="#monitoring">Live Monitoring</a>
+        <a href="#risk">AI Risk Analysis</a>
+        <a href="#about">About Project</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta" href="#monitoring">View Live Monitoring <span>→</span></a>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Ocean intelligence platform</p>
+          <h1>Smarter Ocean<br />Monitoring. <em>Safer</em><br /><em>Coastal</em> Communities.</h1>
+          <p class="hero-text">TsunamiGuard combines IoT-based sensor monitoring and AI-assisted risk assessment to demonstrate real-time tsunami monitoring and alert support.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#monitoring">Explore Live Monitoring <span>→</span></a>
+            <a class="secondary-button" href="#about">Discover How It Works</a>
+          </div>
+          <p class="academic-note">⌁ Academic prototype · Demonstration data</p>
+        </div>
+
+        <div class="station-card" aria-label="Illustration of an ocean monitoring station">
+          <div class="station-tag"><i></i> Station TG-01</div>
+          <svg viewBox="0 0 560 390" role="img" aria-label="Ocean buoy near a coastal mountain range">
+            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ed2e9"/><stop offset="1" stop-color="#e8f4f8"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#16769a"/><stop offset="1" stop-color="#07577b"/></linearGradient></defs>
+            <rect width="560" height="390" fill="url(#sky)"/>
+            <path d="M0 205 Q70 150 135 203 Q205 105 290 205 Q375 128 440 203 Q500 152 560 184 V270 H0Z" fill="#688f9f" opacity=".7"/>
+            <path d="M0 230 Q110 207 210 234 T410 226 T560 236 V390 H0Z" fill="url(#sea)"/>
+            <g opacity=".33" stroke="#dff7ff" fill="none"><path d="M0 274 Q55 258 110 274 T220 274 T330 274 T440 274 T560 274"/><path d="M0 315 Q75 297 145 315 T290 315 T430 315 T560 315"/></g>
+            <g transform="translate(350 68)">
+              <path d="M95 85 L147 282 L50 282 Z" fill="#e3a63c"/><path d="M78 282 H163 L145 310 H62Z" fill="#f7bf4e"/><ellipse cx="112" cy="312" rx="70" ry="19" fill="#174f64"/>
+              <path d="M111 12 V246 M62 97 H160 M76 142 H149 M87 188 H136" stroke="#27505b" stroke-width="9"/><path d="M112 12 L56 98 M112 12 L163 98 M62 97 L150 282 M161 97 L70 282" stroke="#f4bd47" stroke-width="6"/>
+              <rect x="84" y="33" width="57" height="30" rx="4" fill="#f8cf67"/><path d="M100 12 V-6 M123 12 V-6" stroke="#2d5a66" stroke-width="4"/><circle cx="100" cy="-10" r="7" fill="#184f63"/><circle cx="123" cy="-10" r="7" fill="#184f63"/>
+            </g>
+          </svg>
+          <div class="station-footer"><span>⌖ &nbsp;<b>Pacific Monitoring Station</b><small>24.4° N, 118.4° W</small></span><strong>DEMO DATA</strong></div>
+        </div>
+      </section>
+
+      <section class="status-strip" id="monitoring" aria-live="polite">
+        <article><span class="icon">⌁</span><div><small>Monitoring Status</small><strong id="monitoring-status"><i></i> Connecting</strong></div></article>
+        <article><span class="icon">⌁</span><div><small>Sensor Source</small><strong id="device-id">Awaiting data</strong></div></article>
+        <article><span class="icon">◌</span><div><small>Sensor Status</small><strong id="sensor-status">API not connected</strong></div></article>
+        <article><span class="icon">◷</span><div><small>Last Data Update</small><strong id="last-update">--:-- UTC</strong></div></article>
+      </section>
+
+      <section class="dashboard-grid" id="risk">
+        <div class="section-title"><p class="eyebrow"><span></span> Live station telemetry</p><h2>Monitoring overview</h2><p>Read-only values from the latest accepted sensor packet.</p></div>
+        <div class="telemetry-card"><small>Pressure</small><strong id="pressure-value">--</strong><span>hPa</span></div>
+        <div class="telemetry-card"><small>Water level</small><strong id="water-value">--</strong><span>cm</span></div>
+        <div class="telemetry-card"><small>Acceleration RMS</small><strong id="acceleration-value">--</strong><span>m/s²</span></div>
+        <div class="risk-card"><small>AI risk analysis</small><strong id="prediction-value">No prediction available</strong><p id="prediction-copy">A prediction is shown only after a complete, quality-approved feature window reaches the backend.</p></div>
+      </section>
+
+      <section class="about" id="about"><p class="eyebrow"><span></span> Built for learning</p><h2>Observation before action.</h2><p>TsunamiGuard is an academic prototype. It visualizes sensor-quality data and experimental model outputs; it is not a public warning system and does not operate sirens.</p></section>
+    </main>
+    <footer id="contact"><span>© 2026 TsunamiGuard</span><span>Academic monitoring prototype</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
